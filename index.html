@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Listing App</title>
+    <style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f8;
+  }
+
+  h1 {
+    text-align: center;
+    margin: 24px 0 10px;
+    color: #333;
+  }
+
+  #paragraph {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 280px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    background-color: #fff;
+  }
+
+  .card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+    margin: 12px 0 8px;
+    color: #222;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+    <h1>Hello How are you</h1>
+     <div id="paragraph">
+        
+    </div>
+    <script>
+        // Your JavaScript code here
+       const heading1=document.getElementById("heading1")
+       const para=document.getElementById("paragraph")
+       const api=async ()=>{
+           const jsondata=await fetch("https://api.freeapi.app/api/v1/public/randomproducts");
+           const data=await jsondata.json()
+           console.log(data);        
+           const response=data.data.data
+           response.map((val)=>{
+               const div=document.createElement('div')
+               div.classList.add("card")
+               div.innerHTML = `
+                   <img src="${val.thumbnail}" />
+                   <h2>${val.title}</h2>
+                   <p>${val.description}</p>
+                   <h4 style='color:red;' >${val.price}</h4>
+                `;
+               para.appendChild(div)
+
+           })
+           
+       }
+       api()
+    </script>
+</body>
+</html>
